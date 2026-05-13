@@ -1,0 +1,2551 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>泌尿生殖系统解剖、生理、常见病与肿瘤基础</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Signal style uses four font families:
+        1. Source Serif 4     — editorial serif for headlines, mixed roman + italic
+        2. DM Sans            — clean grotesque for body, stats numbers
+        3. IBM Plex Mono      — condensed mono labels, chrome, kickers
+        4. Noto Serif SC / Noto Sans SC — Chinese fallbacks for every role
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,600;1,8..60,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE A · TOKENS  —  SIGNAL STYLE                                    ║
+   ║                                                                      ║
+   ║  Replace this block to change the visual style entirely.             ║
+   ║  Every color, font, and size in this file reads from these vars.     ║
+   ║  Never write raw hex values, font names, or px sizes outside here.   ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+      :root {
+        /* ── Palette ──────────────────────────────────────────────────────── */
+        /* Dark navy: intelligence, authority, depth — the editorial tone */
+        --c-bg: #1c2644;
+        /* Slightly lighter navy for secondary dark surfaces */
+        --c-bg-alt: #232f55;
+        /* Warm cream: the light slide background, like aged paper */
+        --c-bg-light: #f0ece3;
+        /* Slightly cooler cream for secondary light surfaces */
+        --c-bg-light-alt: #e6e0d4;
+
+        /* Primary text on dark: warm off-white, never pure white */
+        --c-fg: #e2dcd0;
+        /* Secondary text on dark: muted blue-grey */
+        --c-fg-2: #8a96a8;
+        /* Tertiary / hint text on dark */
+        --c-fg-3: #4e5a6e;
+        /* Primary text on light: very dark navy near-black */
+        --c-fg-light: #1a2030;
+        /* Secondary text on light */
+        --c-fg-light-2: #5a6270;
+        /* Tertiary text on light */
+        --c-fg-light-3: #9aa0a8;
+
+        /* Accent: warm antique gold — the single hot colour; used for italic serif em */
+        --c-accent: #c8a870;
+        /* Dividers on dark: dark navy border */
+        --c-border: #2e3d5c;
+        /* Dividers on light: warm greige border */
+        --c-border-light: #cac4b4;
+
+        /* ── Typography ──────────────────────────────────────────────────── */
+        /* Display + Heading: Source Serif 4 — editorial, authoritative.
+           Mix roman and italic mid-sentence for the Signal look. */
+        --f-display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+        --f-heading: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+        /* Body: DM Sans — clean grotesque, steps back so the serif leads */
+        --f-body: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+        /* Mono: IBM Plex Mono — the condensed editorial timestamp */
+        --f-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+
+        /* ── Type Scale ───────────────────────────────────────────────────── */
+        /* vw units keep all sizes proportional regardless of window width */
+        --sz-display: 9.5vw; /* hero cover title — very large, commanding */
+        --sz-h1: 5.2vw; /* chapter titles */
+        --sz-h2: 3vw; /* slide headlines */
+        --sz-h3: 1.9vw; /* sub-headlines, compare panel titles */
+        --sz-lead: 1.4vw; /* lead paragraph */
+        --sz-body: 1.05vw; /* body text, bullets */
+        --sz-caption: 0.82vw; /* captions, footnotes */
+        --sz-label: 0.7vw; /* chrome, kickers, tags, mono metadata */
+
+        /* ── Spacing ─────────────────────────────────────────────────────── */
+        --pad-x: 7.5vw; /* horizontal slide padding */
+        --pad-y: 5.5vh; /* vertical slide padding */
+        --gap-lg: 4vh; /* between major content sections */
+        --gap-md: 2.5vh; /* between related elements */
+        --gap-sm: 1.2vh; /* between tightly coupled elements */
+
+        /* ── Motion ──────────────────────────────────────────────────────── */
+        /* Slide pan: sharp in, sharp out — deliberate, not springy */
+        --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
+        --dur-slide: 0.85s;
+        /* Element entrance: spring-y ease-out for content reveals */
+        --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+        --dur-enter: 0.65s;
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE B · ENGINE — DO NOT MODIFY                                     ║
+   ║                                                                      ║
+   ║  Layout engine, transitions, animation system, navigation.           ║
+   ║  Touching this breaks the mechanics.                                 ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--c-bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Deck container — all slides sit side by side in one horizontal strip */
+      #deck {
+        display: flex;
+        height: 100vh;
+        transition: transform var(--dur-slide) var(--ease-slide);
+        will-change: transform;
+      }
+
+      /* Slide base — each slide occupies exactly one full viewport */
+      .slide {
+        flex: 0 0 100vw;
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        padding: var(--pad-y) var(--pad-x);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+      }
+      .slide-body {
+        min-height: 0;
+      }
+
+      /* Slide themes */
+      .slide.dark {
+        background: var(--c-bg);
+        color: var(--c-fg);
+      }
+      .slide.light {
+        background: var(--c-bg-light);
+        color: var(--c-fg-light);
+      }
+
+      /* ── Animation system ─────────────────────────────────────────────── */
+      /* Elements start invisible; become visible only when slide is active */
+      [data-anim] {
+        opacity: 0;
+      }
+      .slide.is-active [data-anim] {
+        animation-duration: var(--dur-enter);
+        animation-timing-function: var(--ease-enter);
+        animation-fill-mode: forwards;
+      }
+      .slide.is-active [data-anim="fade-up"] {
+        animation-name: kFadeUp;
+      }
+      .slide.is-active [data-anim="fade-in"] {
+        animation-name: kFadeIn;
+      }
+      .slide.is-active [data-anim="reveal-right"] {
+        animation-name: kRevealRight;
+      }
+      .slide.is-active [data-anim="reveal-left"] {
+        animation-name: kRevealLeft;
+      }
+      .slide.is-active [data-anim="scale-in"] {
+        animation-name: kScaleIn;
+      }
+
+      /* Staggered delays via data-delay attribute (0–6) */
+      [data-delay="0"] {
+        animation-delay: 0s;
+      }
+      [data-delay="1"] {
+        animation-delay: 0.08s;
+      }
+      [data-delay="2"] {
+        animation-delay: 0.18s;
+      }
+      [data-delay="3"] {
+        animation-delay: 0.3s;
+      }
+      [data-delay="4"] {
+        animation-delay: 0.44s;
+      }
+      [data-delay="5"] {
+        animation-delay: 0.6s;
+      }
+      [data-delay="6"] {
+        animation-delay: 0.78s;
+      }
+
+      @keyframes kFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes kFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes kRevealRight {
+        from {
+          clip-path: inset(0 100% 0 0);
+          opacity: 1;
+        }
+        to {
+          clip-path: inset(0 0% 0 0);
+          opacity: 1;
+        }
+      }
+      @keyframes kRevealLeft {
+        from {
+          clip-path: inset(0 0 0 100%);
+          opacity: 1;
+        }
+        to {
+          clip-path: inset(0 0 0 0%);
+          opacity: 1;
+        }
+      }
+      @keyframes kScaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ── Navigation UI ───────────────────────────────────────────────── */
+      #nav-dots {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 7px;
+        z-index: 100;
+      }
+      .nav-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.22);
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        padding: 0;
+      }
+      .nav-dot.is-active {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.4);
+      }
+
+      #slide-counter {
+        position: fixed;
+        bottom: 20px;
+        right: 28px;
+        font-family: var(--f-mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.25);
+        z-index: 100;
+        user-select: none;
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE C · TYPOGRAPHY                                                 ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+      .display {
+        font-family: var(--f-display);
+        font-size: var(--sz-display);
+        font-weight: 700;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+      }
+      .h1 {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h1);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      .h2 {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h2);
+        font-weight: 600;
+        line-height: 1.18;
+      }
+      .h3 {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h3);
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .lead {
+        font-family: var(--f-body);
+        font-size: var(--sz-lead);
+        font-weight: 400;
+        line-height: 1.58;
+      }
+      .body {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        font-weight: 400;
+        line-height: 1.65;
+      }
+      .caption {
+        font-family: var(--f-body);
+        font-size: var(--sz-caption);
+        font-weight: 400;
+        line-height: 1.5;
+      }
+      .label {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      /* Signal signature: italic serif in accent gold for em tags inside headings */
+      .display em,
+      .h1 em,
+      .h2 em,
+      .h3 em {
+        font-style: italic;
+        color: var(--c-accent);
+      }
+      .lead em {
+        font-style: italic;
+        color: var(--c-accent);
+        font-family: var(--f-heading);
+      }
+
+      .dark .muted {
+        color: var(--c-fg-2);
+      }
+      .light .muted {
+        color: var(--c-fg-light-2);
+      }
+      .accent {
+        color: var(--c-accent);
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE D · CHROME + GRID TEXTURE                                      ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+      /* Subtle grid overlay — the Signal visual fingerprint */
+      .slide.dark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 80px 80px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .slide.dark > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Chrome (top bar) and footer */
+      .slide-chrome,
+      .slide-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .slide-chrome {
+        padding-bottom: var(--gap-sm);
+        border-bottom: 1px solid var(--c-border);
+        margin-bottom: var(--gap-md);
+      }
+      .slide-foot {
+        padding-top: var(--gap-sm);
+        border-top: 1px solid var(--c-border);
+        margin-top: var(--gap-md);
+      }
+      .light .slide-chrome,
+      .light .slide-foot {
+        border-color: var(--c-border-light);
+      }
+
+      /* Special layouts that don't use chrome/foot */
+      .slide--cover .slide-chrome,
+      .slide--cover .slide-foot,
+      .slide--chapter .slide-chrome,
+      .slide--chapter .slide-foot,
+      .slide--quote .slide-chrome,
+      .slide--quote .slide-foot,
+      .slide--end .slide-chrome,
+      .slide--end .slide-foot {
+        display: none;
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE E · LAYOUT PATTERNS                                            ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+      /* 1. COVER ─────────────────────────────────────────────────────────── */
+      .slide--cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .cover-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: flex-end;
+        gap: var(--gap-md);
+      }
+      .cover-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: var(--gap-lg);
+        padding-top: var(--gap-sm);
+        border-top: 1px solid var(--c-border);
+      }
+      .light .cover-meta {
+        border-color: var(--c-border-light);
+      }
+
+      /* 2. CHAPTER ────────────────────────────────────────────────────────── */
+      .slide--chapter {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .chapter-num {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+        margin-bottom: var(--gap-md);
+      }
+      .chapter-rule {
+        width: 36px;
+        height: 1px;
+        background: var(--c-accent);
+        margin-bottom: var(--gap-md);
+      }
+
+      /* 3. STATEMENT ──────────────────────────────────────────────────────── */
+      .slide--statement .statement-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--gap-md);
+      }
+
+      /* 4. SPLIT ──────────────────────────────────────────────────────────── */
+      .slide--split .slide-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(var(--pad-x) * 0.7);
+        align-items: center;
+      }
+      .split-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+      }
+      .split-image {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-sm);
+      }
+      .split-image img {
+        width: 100%;
+        height: 55vh;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* 5. STATS ───────────────────────────────────────────────────────────── */
+      .slide--stats .slide-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--gap-lg);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+      }
+      .stats-grid.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-sm);
+        padding: var(--gap-md) var(--gap-md) var(--gap-md) 0;
+        border-top: 1px solid var(--c-border);
+      }
+      .light .stat-card {
+        border-color: var(--c-border-light);
+      }
+      .stat-value {
+        font-family: var(--f-display);
+        font-size: 5.5vw;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--c-accent);
+        letter-spacing: -0.02em;
+      }
+      .stat-label {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        line-height: 1.5;
+      }
+      .stat-note {
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        letter-spacing: 0.05em;
+        color: var(--c-fg-3);
+      }
+      .light .stat-note {
+        color: var(--c-fg-light-3);
+      }
+
+      /* 6. QUOTE ───────────────────────────────────────────────────────────── */
+      .slide--quote {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: calc(var(--pad-y) * 1.2) calc(var(--pad-x) * 1.1);
+      }
+      .quote-mark {
+        font-family: var(--f-display);
+        font-size: 8vw;
+        line-height: 0.6;
+        color: var(--c-accent);
+        margin-bottom: var(--gap-md);
+        font-weight: 300;
+      }
+      .quote-text {
+        font-family: var(--f-display);
+        font-size: 3.6vw;
+        font-weight: 400;
+        line-height: 1.28;
+        letter-spacing: -0.01em;
+        max-width: 78%;
+        margin-bottom: var(--gap-lg);
+        font-style: italic;
+      }
+      .quote-attr {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4vh;
+      }
+
+      /* 7. LIST ────────────────────────────────────────────────────────────── */
+      .slide--list .slide-body {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: calc(var(--pad-x) * 0.8);
+        align-items: center;
+      }
+      .list-head {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        padding-top: var(--gap-sm);
+      }
+      .bullet-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+      }
+      .bullet-list li {
+        display: grid;
+        grid-template-columns: 1.2em 1fr;
+        gap: 0.5em;
+        font-family: var(--f-body);
+        font-size: var(--sz-lead);
+        line-height: 1.5;
+      }
+      .bullet-list li::before {
+        content: "—";
+        color: var(--c-accent);
+        font-family: var(--f-mono);
+      }
+      .dark .bullet-list li {
+        color: var(--c-fg);
+      }
+      .light .bullet-list li {
+        color: var(--c-fg-light);
+      }
+
+      /* 8. COMPARE ─────────────────────────────────────────────────────────── */
+      .slide--compare .slide-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 100%;
+      }
+      .compare-panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        padding: var(--gap-md) 0;
+      }
+      .compare-panel.left {
+        padding-right: calc(var(--pad-x) * 0.55);
+        border-right: 1px solid var(--c-border);
+      }
+      .compare-panel.right {
+        padding-left: calc(var(--pad-x) * 0.55);
+      }
+      .light .compare-panel.left {
+        border-color: var(--c-border-light);
+      }
+      .compare-label {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding-bottom: var(--gap-sm);
+        border-bottom: 1px solid var(--c-border);
+      }
+      .compare-label.after {
+        color: var(--c-accent);
+      }
+      .light .compare-label {
+        border-color: var(--c-border-light);
+      }
+
+      /* 9. END ─────────────────────────────────────────────────────────────── */
+      .slide--end {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--gap-md);
+      }
+
+      /* 10. EDITORIAL — Editorial newsletter style ─────────────────── */
+      .slide--editorial {
+        grid-template-rows: auto auto auto 1fr auto;
+      }
+      .editorial-stamp {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.22em;
+        color: var(--c-fg-3);
+      }
+      .editorial-stamp .accent {
+        color: var(--c-accent);
+      }
+      .editorial-hl {
+        font-family: var(--f-heading);
+        font-size: 2.75vw;
+        font-weight: 600;
+        line-height: 1.2;
+        padding-bottom: var(--gap-md);
+        border-bottom: 1px solid var(--c-border);
+      }
+      .editorial-hl em {
+        font-style: italic;
+        color: var(--c-accent);
+      }
+      .light .editorial-hl {
+        border-color: var(--c-border-light);
+      }
+
+      /* Two-column layout */
+      .editorial-cols {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 0;
+        min-height: 0;
+      }
+      .editorial-col-left {
+        padding-right: calc(var(--pad-x) * 0.38);
+        border-right: 1px solid var(--c-border);
+        display: flex;
+        flex-direction: column;
+      }
+      .editorial-col-right {
+        padding-left: calc(var(--pad-x) * 0.38);
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+      }
+      .light .editorial-col-left {
+        border-color: var(--c-border-light);
+      }
+      .editorial-col-head {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.18em;
+        color: var(--c-fg-3);
+        padding-bottom: var(--gap-sm);
+        border-bottom: 1px solid var(--c-border);
+        margin-bottom: var(--gap-sm);
+      }
+      .light .editorial-col-head {
+        border-color: var(--c-border-light);
+        color: var(--c-fg-light-3);
+      }
+
+      /* Date log in left column */
+      .log-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4vh;
+        flex: 1;
+      }
+      .log-row {
+        display: grid;
+        grid-template-columns: 5em 1fr;
+        gap: 1em;
+        align-items: baseline;
+      }
+      .log-dt {
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        letter-spacing: 0.1em;
+        color: var(--c-fg-3);
+        white-space: nowrap;
+      }
+      .log-dd {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        line-height: 1.52;
+      }
+      .log-dd em {
+        font-style: italic;
+        color: var(--c-accent);
+        font-family: var(--f-heading);
+      }
+
+      /* 2x2 mixed-font stat grid in right column */
+      .stat-4 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .stat-4-cell {
+        border-top: 1px solid var(--c-border);
+        padding: 1.2vh 0 1.5vh 0;
+      }
+      .stat-4-cell:nth-child(even) {
+        border-left: 1px solid var(--c-border);
+        padding-left: 1.8vh;
+      }
+      .light .stat-4-cell {
+        border-color: var(--c-border-light);
+      }
+      /* Value: roman grotesque number (DM Sans 700) + italic serif suffix (Source Serif 4 italic) */
+      .stat-4-val {
+        font-family: var(--f-body);
+        font-size: 2.5vw;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--c-fg);
+        margin-bottom: 0.5vh;
+        letter-spacing: -0.02em;
+      }
+      .stat-4-val em {
+        font-family: var(--f-display);
+        font-style: italic;
+        color: var(--c-accent);
+        font-weight: 600;
+      }
+      .stat-4-label {
+        font-family: var(--f-mono);
+        font-size: 0.62vw;
+        letter-spacing: 0.07em;
+        color: var(--c-fg-3);
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+      .light .stat-4-label {
+        color: var(--c-fg-light-3);
+      }
+
+      /* Analysis line below columns */
+      .editorial-analysis {
+        font-family: var(--f-body);
+        font-size: 0.88vw;
+        line-height: 1.72;
+        color: var(--c-fg-2);
+        border-top: 1px solid var(--c-border);
+        padding-top: var(--gap-sm);
+      }
+      .light .editorial-analysis {
+        border-color: var(--c-border-light);
+        color: var(--c-fg-light-2);
+      }
+
+      /* 11. DENSE — Two-column editorial text ─────────────────────────────── */
+      .slide--dense {
+        grid-template-rows: auto auto 1fr auto;
+      }
+      .dense-hl {
+        font-family: var(--f-heading);
+        font-size: 2.4vw;
+        font-weight: 600;
+        line-height: 1.2;
+        padding-bottom: var(--gap-md);
+        border-bottom: 1px solid var(--c-border);
+        max-width: 88%;
+      }
+      .dense-hl em {
+        font-style: italic;
+        color: var(--c-accent);
+      }
+      .light .dense-hl {
+        border-color: var(--c-border-light);
+      }
+      .dense-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(var(--pad-x) * 0.45);
+        padding-top: var(--gap-md);
+        min-height: 0;
+      }
+      .dense-col h4 {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.16em;
+        color: var(--c-fg-3);
+        margin-bottom: var(--gap-sm);
+        padding-bottom: var(--gap-sm);
+        border-bottom: 1px solid var(--c-border);
+      }
+      .light .dense-col h4 {
+        border-color: var(--c-border-light);
+        color: var(--c-fg-light-3);
+      }
+      .dense-col p {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        line-height: 1.72;
+        color: var(--c-fg-2);
+        margin-bottom: 1.4vh;
+      }
+      .light .dense-col p {
+        color: var(--c-fg-light-2);
+      }
+      .dense-col p:last-child {
+        margin-bottom: 0;
+      }
+      .dense-col p em {
+        font-style: italic;
+        color: var(--c-accent);
+        font-family: var(--f-heading);
+      }
+
+      /* 12. FULLBLEED ──────────────────────────────────────────────────────── */
+      .slide--fullbleed {
+        padding: 0;
+        display: block;
+        position: relative;
+      }
+      .slide--fullbleed::before {
+        display: none !important;
+      }
+      .fb-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .fb-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: var(--pad-y) var(--pad-x);
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(15, 20, 36, 0.9) 35%
+        );
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-sm);
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE F · COMPONENTS                                                 ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+      /* Decorative rule lines */
+      .rule {
+        width: 36px;
+        height: 1px;
+        background: var(--c-accent);
+      }
+      .rule.full {
+        width: 100%;
+        background: var(--c-border);
+      }
+      .light .rule.full {
+        background: var(--c-border-light);
+      }
+
+      /* Kicker label (above headlines) */
+      .kicker {
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+      }
+
+      /* Outlined tag */
+      .tag {
+        display: inline-block;
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+        border: 1px solid var(--c-accent);
+        padding: 0.3em 0.8em;
+        line-height: 1;
+      }
+
+      /* Image caption */
+      .img-caption {
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        letter-spacing: 0.04em;
+        opacity: 0.5;
+        margin-top: 0.8vh;
+      }
+      /* ── CHART ─────────────────────────────────────────────────────────── */
+      .slide--chart .slide-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        min-height: 0;
+      }
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-shrink: 0;
+      }
+      .chart-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 0;
+      }
+      .bar-track {
+        height: 30vh;
+        display: flex;
+        align-items: flex-end;
+        gap: 4vw;
+        border-left: 1px solid var(--c-border);
+        padding-left: 0.5vw;
+      }
+      .light .bar-track {
+        border-color: var(--c-border-light);
+      }
+      .bar-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 1vh;
+        height: 100%;
+      }
+      .bar-fill {
+        width: 100%;
+        background: var(--c-fg-3);
+      }
+      .bar-fill.accent {
+        background: var(--c-accent);
+      }
+      .light .bar-fill {
+        background: var(--c-fg-light-3);
+      }
+      .light .bar-fill.accent {
+        background: var(--c-accent);
+      }
+      .bar-x-label {
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        letter-spacing: 0.1em;
+        color: var(--c-fg-3);
+        white-space: nowrap;
+        text-transform: uppercase;
+      }
+      .light .bar-x-label {
+        color: var(--c-fg-light-3);
+      }
+      .bar-val {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        font-weight: 500;
+        color: var(--c-fg-2);
+      }
+      .bar-val.hi {
+        color: var(--c-accent);
+        font-weight: 600;
+      }
+      .light .bar-val {
+        color: var(--c-fg-light-2);
+      }
+      .chart-baseline {
+        height: 1px;
+        background: var(--c-border);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .light .chart-baseline {
+        background: var(--c-border-light);
+      }
+      .chart-source {
+        flex-shrink: 0;
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        color: var(--c-fg-3);
+        letter-spacing: 0.06em;
+        margin-top: var(--gap-sm);
+      }
+      .light .chart-source {
+        color: var(--c-fg-light-3);
+      }
+
+      /* ── DIAGRAM ────────────────────────────────────────────────────────── */
+      .slide--diagram .slide-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--gap-lg);
+        min-height: 0;
+      }
+      .flow {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+      }
+      .flow-step {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-sm);
+        padding-right: calc(var(--pad-x) * 0.35);
+      }
+      .flow-num {
+        font-family: var(--f-display);
+        font-size: 4.5vw;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--c-accent);
+        letter-spacing: -0.02em;
+        font-style: italic;
+      }
+      .flow-title {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h3);
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--c-fg);
+      }
+      .light .flow-title {
+        color: var(--c-fg-light);
+      }
+      .flow-desc {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        color: var(--c-fg-2);
+        line-height: 1.62;
+      }
+      .light .flow-desc {
+        color: var(--c-fg-light-2);
+      }
+      .flow-arrow {
+        display: flex;
+        align-items: flex-start;
+        padding-top: 1em;
+        padding-right: calc(var(--pad-x) * 0.35);
+        font-size: 2vw;
+        color: var(--c-border);
+        flex-shrink: 0;
+      }
+      .light .flow-arrow {
+        color: var(--c-border-light);
+      }
+
+      /* ── PIE / DONUT CHART ──────────────────────────────────────────────── */
+      .slide--pie .slide-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        min-height: 0;
+      }
+      .pie-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(var(--pad-x) * 0.7);
+        align-items: center;
+        flex: 1;
+        min-height: 0;
+      }
+      .pie-donut {
+        width: min(26vw, 42vh);
+        height: min(26vw, 42vh);
+        border-radius: 50%;
+        position: relative;
+        flex-shrink: 0;
+        justify-self: center;
+      }
+      .pie-donut::after {
+        content: "";
+        position: absolute;
+        inset: 22%;
+        border-radius: 50%;
+        background: var(--c-bg);
+      }
+      .pie-legend {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+      }
+      .pie-item {
+        display: grid;
+        grid-template-columns: 0.8em 1fr auto;
+        gap: 1em;
+        align-items: center;
+      }
+      .pie-swatch {
+        width: 0.8em;
+        height: 0.8em;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+      .pie-item-label {
+        font-family: var(--f-body);
+        font-size: var(--sz-lead);
+        line-height: 1.4;
+      }
+      .pie-item-val {
+        font-family: var(--f-mono);
+        font-size: var(--sz-body);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--c-accent);
+      }
+      .pie-total {
+        margin-top: var(--gap-sm);
+        padding-top: var(--gap-sm);
+        border-top: 1px solid var(--c-border);
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        letter-spacing: 0.1em;
+        color: var(--c-fg-3);
+      }
+      .light .pie-donut::after {
+        background: var(--c-bg-light);
+      }
+      .light .pie-total {
+        border-color: var(--c-border-light);
+        color: var(--c-fg-light-3);
+      }
+
+      /* ── PYRAMID ─────────────────────────────────────────────────────────── */
+      .slide--pyramid .slide-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--gap-md);
+        min-height: 0;
+      }
+      .pyramid {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        align-items: center;
+      }
+      .pyr-level {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.3vh 2.5vw;
+        border-left: 3px solid var(--c-accent);
+        transition: width 0.3s;
+      }
+      .pyr-level:nth-child(1) {
+        background: color-mix(in srgb, var(--c-accent) 70%, var(--c-bg));
+        width: 38%;
+      }
+      .pyr-level:nth-child(2) {
+        background: color-mix(in srgb, var(--c-accent) 45%, var(--c-bg));
+        width: 54%;
+      }
+      .pyr-level:nth-child(3) {
+        background: color-mix(in srgb, var(--c-accent) 27%, var(--c-bg));
+        width: 70%;
+      }
+      .pyr-level:nth-child(4) {
+        background: color-mix(in srgb, var(--c-accent) 15%, var(--c-bg));
+        width: 86%;
+      }
+      .pyr-level:nth-child(5) {
+        background: color-mix(in srgb, var(--c-accent) 8%, var(--c-bg));
+        width: 100%;
+      }
+      .pyr-name {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h3);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .pyr-desc {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        color: var(--c-fg-2);
+        text-align: right;
+        max-width: 55%;
+        line-height: 1.4;
+      }
+
+      /* ── VERTICAL TIMELINE ───────────────────────────────────────────────── */
+      .slide--vtimeline {
+        grid-template-rows: auto auto 1fr auto;
+      }
+      .vt-hl {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h2);
+        font-weight: 600;
+        padding-bottom: var(--gap-md);
+        border-bottom: 1px solid var(--c-border);
+      }
+      .light .vt-hl {
+        border-color: var(--c-border-light);
+      }
+      .vtimeline {
+        display: grid;
+        grid-template-columns: 8em 1px 1fr;
+        gap: 0;
+        min-height: 0;
+        padding-top: var(--gap-md);
+      }
+      .vt-date {
+        font-family: var(--f-mono);
+        font-size: var(--sz-caption);
+        letter-spacing: 0.08em;
+        color: var(--c-fg-3);
+        text-align: right;
+        padding: 0 1.5vw 3.5vh 0;
+        line-height: 1.4;
+      }
+      .light .vt-date {
+        color: var(--c-fg-light-3);
+      }
+      .vt-spine {
+        background: var(--c-border);
+        position: relative;
+      }
+      .light .vt-spine {
+        background: var(--c-border-light);
+      }
+      .vt-spine::before {
+        content: "";
+        position: absolute;
+        top: 0.25em;
+        left: -4px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c-accent);
+      }
+      .vt-content {
+        padding: 0 0 3.5vh 1.5vw;
+      }
+      .vt-title {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h3);
+        font-weight: 500;
+        margin-bottom: 0.6vh;
+        line-height: 1.25;
+      }
+      .vt-body {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        color: var(--c-fg-2);
+        line-height: 1.65;
+      }
+      .light .vt-body {
+        color: var(--c-fg-light-2);
+      }
+      .vt-body em {
+        font-style: italic;
+        color: var(--c-accent);
+        font-family: var(--f-heading);
+      }
+
+      /* ── CYCLE PROCESS ───────────────────────────────────────────────────── */
+      .slide--cycle .slide-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+        min-height: 0;
+      }
+      .cycle-grid {
+        display: grid;
+        grid-template-columns: 1fr 3em 1fr;
+        grid-template-rows: 1fr 3em 1fr;
+        gap: var(--gap-sm);
+        flex: 1;
+        min-height: 0;
+        align-items: center;
+      }
+      .cycle-step {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-sm);
+        padding: var(--gap-md);
+        border-top: 2px solid var(--c-accent);
+      }
+      .cycle-num {
+        font-family: var(--f-display);
+        font-size: 3.2vw;
+        font-weight: 700;
+        color: var(--c-accent);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .cycle-title {
+        font-family: var(--f-heading);
+        font-size: var(--sz-h3);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .cycle-desc {
+        font-family: var(--f-body);
+        font-size: var(--sz-body);
+        color: var(--c-fg-2);
+        line-height: 1.6;
+      }
+      .light .cycle-desc {
+        color: var(--c-fg-light-2);
+      }
+      .cycle-arrow {
+        color: var(--c-fg-3);
+        font-size: 1.8vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .light .cycle-arrow {
+        color: var(--c-fg-light-3);
+      }
+      .cycle-corner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--c-fg-3);
+        font-size: 1.3vw;
+      }
+    
+      /* Custom medical deck layer built on the Signal template. */
+      title { display: none; }
+      .med-cover .cover-body { max-width: 100%; }
+      .med-cover .display { max-width: 58vw; font-size: 7.15vw; }
+      .med-cover-lead { max-width: 54vw; color: var(--c-fg-2); }
+      .cover-visual {
+        position: absolute;
+        right: var(--pad-x);
+        top: 8.6vh;
+        width: 32vw;
+        height: 36vh;
+        border: 1px solid var(--c-border);
+        background: rgba(255,255,255,.03);
+        overflow: hidden;
+        z-index: 3;
+      }
+      .cover-visual img, .med-image img { width: 100%; height: 100%; object-fit: contain; display: block; background: rgba(0,0,0,.18); }
+      .cover-visual figcaption, .med-image figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: .55rem .7rem;
+        font-family: var(--f-mono);
+        font-size: .58vw;
+        line-height: 1.35;
+        color: var(--c-fg);
+        background: rgba(12,16,28,.78);
+      }
+      .med-grid {
+        display: grid;
+        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+        gap: 4.6vw;
+        align-items: center;
+      }
+      .med-copy { display: flex; flex-direction: column; gap: 3vh; min-width: 0; }
+      .med-points {
+        display: grid;
+        gap: 1.45vh;
+        list-style: none;
+        font-family: var(--f-body);
+        font-size: 1.16vw;
+        line-height: 1.58;
+      }
+      .med-points li {
+        position: relative;
+        padding-left: 1.55em;
+      }
+      .med-points li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: .72em;
+        width: .58em;
+        height: 1px;
+        background: var(--c-accent);
+      }
+      .med-image {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        border: 1px solid var(--c-border);
+        background: rgba(255,255,255,.03);
+        overflow: hidden;
+      }
+      .light .med-image { border-color: var(--c-border-light); background: rgba(255,255,255,.46); }
+      .light .med-image figcaption { color: var(--c-fg); background: rgba(26,32,48,.82); }
+      .source-line {
+        position: absolute;
+        left: var(--pad-x);
+        bottom: 1.6vh;
+        max-width: 64vw;
+        font-family: var(--f-mono);
+        font-size: .58vw;
+        line-height: 1.45;
+        letter-spacing: .04em;
+        color: rgba(226,220,208,.46);
+        z-index: 2;
+      }
+      .light .source-line { color: rgba(26,32,48,.55); }
+      .source-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+      .source-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2vh;
+      }
+      .source-card-grid a {
+        min-height: 7.8vh;
+        padding: 1.1vh 1vw;
+        border: 1px solid currentColor;
+        color: inherit;
+        text-decoration: none;
+        font-family: var(--f-mono);
+        font-size: .68vw;
+        line-height: 1.4;
+        opacity: .86;
+      }
+      .source-card-grid span {
+        display: block;
+        margin-top: .5vh;
+        font-family: var(--f-body);
+        font-size: .86vw;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .med-end { display: block; }
+      .end-grid {
+        height: 82vh;
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 5vw;
+        align-items: center;
+      }
+      .end-copy { display: flex; flex-direction: column; gap: 3vh; }
+      @media (max-width: 900px) {
+        :root {
+          --sz-display: 13vw;
+          --sz-h2: 6.6vw;
+          --sz-body: 3.2vw;
+          --sz-label: 2vw;
+          --sz-caption: 2.1vw;
+          --pad-x: 7vw;
+        }
+        .slide { overflow-y: auto; height: 100vh; padding-bottom: 8vh; }
+        .med-grid, .end-grid { grid-template-columns: 1fr; gap: 3vh; align-content: start; }
+        .med-image { height: 34vh; }
+        .med-points { font-size: 3.4vw; }
+        .source-line { font-size: 2vw; max-width: 82vw; bottom: 1.1vh; }
+        .cover-visual { position: relative; inset: auto; width: 100%; height: 28vh; }
+        .cover-visual figcaption, .med-image figcaption { font-size: 1.9vw; }
+        .source-card-grid { grid-template-columns: 1fr; }
+        .source-card-grid a, .source-card-grid span { font-size: 2.2vw; }
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <nav id="nav-dots"></nav>
+    <div id="slide-counter"></div>
+    <div id="deck">
+<section class="slide dark slide--cover med-cover">
+    <div class="cover-body">
+      <div class="label muted" data-anim="fade-in" data-delay="0">医学课程汇报 · HTML slide deck</div>
+      <div class="rule" data-anim="reveal-right" data-delay="1"></div>
+      <h1 class="display" data-anim="fade-up" data-delay="2">泌尿生殖系统<br /><em>解剖、生理<br />与肿瘤基础</em></h1>
+      <p class="lead med-cover-lead" data-anim="fade-up" data-delay="3">以尿液路径与精子路径为主线，把器官层次、功能、症状、常见疾病和肿瘤分期串成一张可推导的学习地图。</p>
+      <figure class="cover-visual">
+        <img src="assets/images/nci-male-reproductive-urinary-anatomy.jpg" alt="Male reproductive and urinary anatomy" />
+        <figcaption>Image: Male reproductive and urinary anatomy · National Cancer Institute / NIH</figcaption>
+      </figure>
+      <div class="cover-meta" data-anim="fade-in" data-delay="5">
+        <span class="label muted">讲稿改编自 11泌尿生殖系统PPT演讲文稿.docx</span>
+        <span class="label muted">01 / 34</span>
+      </div>
+    </div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Overview</span>
+    <span class="label muted">02</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">学习路线：两条路径，四个层次</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>泌尿系统：肾单位 → 集合系统 → 输尿管 → 膀胱 → 尿道。</li>
+<li>男性生殖系统：睾丸 → 附睾 → 输精管 → 附属腺体 → 尿道。</li>
+<li>每个结构都按位置、壁层、功能和临床问题来理解。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urine-flow.jpg" alt="Urinary tract with normal urine flow" />
+    <figcaption>Urinary tract with normal urine flow · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Overview</span>
+    <span class="label muted">02 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17770" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Urinary tract with normal urine flow</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Urinary Map</span>
+    <span class="label muted">03</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">泌尿系统总体拓扑</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾负责生成尿液，输尿管运输，膀胱储存，尿道排出。</li>
+<li>肾实质病变更影响滤过和内环境；管道病变更常见血尿、梗阻与尿路刺激症状。</li>
+<li>关键路径：肾乳头 → 小盏 → 大盏 → 肾盂 → 输尿管 → 膀胱。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urinary-tract.jpg" alt="Urinary tract with labels" />
+    <figcaption>Urinary tract with labels · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Urinary Map</span>
+    <span class="label muted">03 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17823" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Urinary tract with labels</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Kidney + Adrenal</span>
+    <span class="label muted">04</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾与肾上腺：后腹膜中的功能组合</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾位于后腹膜，右肾常因肝脏位置略低。</li>
+<li>肾上腺位于肾上极，皮质分泌盐皮质激素、糖皮质激素和性激素。</li>
+<li>难治性高血压、低钾、库欣表现或阵发性心悸出汗，要联想到肾上腺功能异常。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-kidneys.webp" alt="Kidneys" />
+    <figcaption>Kidneys · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Kidney + Adrenal</span>
+    <span class="label muted">04 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Kidneys</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Renal Hilum</span>
+    <span class="label muted">05</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾门与肾蒂：血管、肾盂和手术边界</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾门是肾动脉、肾静脉、淋巴、神经和肾盂进出的交通枢纽。</li>
+<li>经典前后关系可记为 V-A-P：前静脉、中动脉、后肾盂。</li>
+<li>肾部分切除、肾盂积水和肾盂肿瘤判断，都离不开这个空间关系。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-kidney-internal.webp" alt="Left Kidney" />
+    <figcaption>Left Kidney · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Renal Hilum</span>
+    <span class="label muted">05 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Left Kidney</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Parenchyma</span>
+    <span class="label muted">06</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾实质与集尿系统：两类上皮，两类肿瘤逻辑</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>皮质包含肾小体和曲小管，是滤液生成的关键区域。</li>
+<li>髓质含肾锥体、亨利袢和集合管，参与尿液浓缩。</li>
+<li>肾细胞癌多与肾小管上皮相关；肾盂和输尿管肿瘤多来自尿路上皮。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-kidney-internal.webp" alt="Left Kidney" />
+    <figcaption>Left Kidney · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Parenchyma</span>
+    <span class="label muted">06 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Left Kidney</div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Renal Flow</span>
+    <span class="label muted">07</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾血供：双毛细血管床决定滤过与重吸收</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾脏虽小，却接受高比例心输出量。</li>
+<li>第一个毛细血管床在肾小球，核心任务是滤过。</li>
+<li>出球小动脉之后形成管周毛细血管和直小血管，服务于重吸收和分泌。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-renal-blood-flow.webp" alt="Blood Flow in the Kidney" />
+    <figcaption>Blood Flow in the Kidney · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Renal Flow</span>
+    <span class="label muted">07 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Blood Flow in the Kidney</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Nephron</span>
+    <span class="label muted">08</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾单位：从滤过屏障到最终尿液</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾单位包括肾小体和肾小管，是结构与功能基本单位。</li>
+<li>滤过屏障由有孔内皮、基底膜和足细胞裂孔构成。</li>
+<li>屏障受损可导致蛋白尿或血尿；肾小管负责重吸收与分泌。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-nephron-blood-flow.webp" alt="Blood Flow in the Nephron" />
+    <figcaption>Blood Flow in the Nephron · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Nephron</span>
+    <span class="label muted">08 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Blood Flow in the Nephron</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">RAAS</span>
+    <span class="label muted">09</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">球旁器与 RAAS：局部信号转为全身血压调节</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>致密斑感知远曲小管钠氯浓度和流速。</li>
+<li>球旁细胞释放肾素，启动血管紧张素-醛固酮系统。</li>
+<li>最终效果是血管收缩、钠水重吸收增加，维持血容量和血压。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-raas.webp" alt="Conversion of Angiotensin I to Angiotensin II" />
+    <figcaption>Conversion of Angiotensin I to Angiotensin II · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">RAAS</span>
+    <span class="label muted">09 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Conversion of Angiotensin I to Angiotensin II</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Upper Tract</span>
+    <span class="label muted">10</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾盂-输尿管：三处狭窄解释结石卡顿</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>上尿路重点是移行上皮、三处狭窄和抗反流入口。</li>
+<li>常见狭窄：肾盂输尿管连接处、跨髂血管处、壁内段。</li>
+<li>输尿管靠平滑肌蠕动推动尿液，并非单纯依赖重力。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urinary-stones.jpg" alt="Stones in the kidney, ureter, or bladder" />
+    <figcaption>Stones in the kidney, ureter, or bladder · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Upper Tract</span>
+    <span class="label muted">10 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17551" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Stones in the kidney, ureter, or bladder</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Bladder</span>
+    <span class="label muted">11</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">膀胱：储尿、伸展与肌层分期</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>膀胱黏膜为移行上皮，可随充盈改变形态。</li>
+<li>逼尿肌由平滑肌束交织组成，是排尿收缩的动力层。</li>
+<li>膀胱癌分期最关键的问题之一，是肿瘤是否侵犯肌层。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-bladder-cross-section.webp" alt="Bladder" />
+    <figcaption>Bladder · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Bladder</span>
+    <span class="label muted">11 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Bladder</div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Urethra</span>
+    <span class="label muted">12</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">尿道：男女差异决定感染与梗阻风险</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>女性尿道短而直，邻近阴道前壁，因此更容易发生上行尿路感染。</li>
+<li>男性尿道较长，分为前列腺部、膜部和海绵体部。</li>
+<li>内括约肌受自主神经调节，外括约肌是受躯体神经控制的骨骼肌。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-male-urinary-tract.jpg" alt="The male urinary tract" />
+    <figcaption>The male urinary tract · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Urethra</span>
+    <span class="label muted">12 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/18317" target="_blank" rel="noreferrer">NIDDK / NIH</a> · The male urinary tract</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Male Repro</span>
+    <span class="label muted">13</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">男性生殖系统总览：生产、成熟、运输与混合</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>精子在睾丸产生，在附睾成熟，经输精管运输。</li>
+<li>精囊和前列腺分泌物参与形成精液。</li>
+<li>前列腺位于膀胱下方并包绕近端尿道，因此疾病可引起下尿路症状。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-male-reproductive-system.webp" alt="Male Reproductive System" />
+    <figcaption>Male Reproductive System · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Male Repro</span>
+    <span class="label muted">13 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Male Reproductive System</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Prostate</span>
+    <span class="label muted">14</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">前列腺与精囊：尿路和生殖通路的交汇点</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>前列腺位于膀胱下方，后方邻近直肠，直肠指检可触及。</li>
+<li>BPH 多发生在移行区，更容易压迫尿道。</li>
+<li>前列腺癌常见于外周区，早期未必有明显排尿症状。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-prostate-side-view.jpg" alt="Side view of the prostate" />
+    <figcaption>Side view of the prostate · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Prostate</span>
+    <span class="label muted">14 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/18018" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Side view of the prostate</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Testis</span>
+    <span class="label muted">15</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">睾丸、附睾、精索：生精、成熟与急症血供</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>睾丸产生精子并分泌睾酮。</li>
+<li>支持细胞参与血睾屏障，间质细胞分泌睾酮。</li>
+<li>精索包含输精管、血管、淋巴和神经；睾丸扭转是需快速处理的急症。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-testis-anatomy.webp" alt="Anatomy of the Testis" />
+    <figcaption>Anatomy of the Testis · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Testis</span>
+    <span class="label muted">15 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Anatomy of the Testis</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Penis</span>
+    <span class="label muted">16</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">阴茎：海绵体结构与局部肿瘤部位</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>两侧阴茎海绵体是主要勃起组织。</li>
+<li>尿道海绵体包绕尿道，远端形成龟头。</li>
+<li>阴茎癌常见于龟头、包皮内板和冠状沟，外观检查很重要。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-penis-cross-section.webp" alt="Cross-Sectional Anatomy of the Penis" />
+    <figcaption>Cross-Sectional Anatomy of the Penis · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Penis</span>
+    <span class="label muted">16 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Cross-Sectional Anatomy of the Penis</div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Urine Formation</span>
+    <span class="label muted">17</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">尿液形成：四步加工原尿</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>第一步是肾小球压力驱动的血浆超滤。</li>
+<li>第二步和第三步是肾小管重吸收与分泌。</li>
+<li>第四步在髓质渗透梯度与 ADH 作用下调节水通透性，形成最终尿液。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-filtering-process.jpg" alt="The filtering process" />
+    <figcaption>The filtering process · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Urine Formation</span>
+    <span class="label muted">17 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/18286" target="_blank" rel="noreferrer">NIDDK / NIH</a> · The filtering process</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Homeostasis</span>
+    <span class="label muted">18</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾的内分泌与内环境：不只是排泄器官</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>RAAS 维持血压和血容量。</li>
+<li>ADH 调节集合管水通透性，影响尿量和尿浓缩。</li>
+<li>EPO、维生素 D 活化和钙磷代谢解释慢性肾病的贫血与骨矿物异常。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-juxtaglomerular-apparatus.webp" alt="Juxtaglomerular Apparatus and Glomerulus" />
+    <figcaption>Juxtaglomerular Apparatus and Glomerulus · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Homeostasis</span>
+    <span class="label muted">18 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Juxtaglomerular Apparatus and Glomerulus</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Function</span>
+    <span class="label muted">19</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">排尿与性功能：神经、血管与局部结构协同</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>储尿期：逼尿肌放松，括约肌收缩。</li>
+<li>排尿期：逼尿肌收缩，括约肌放松。</li>
+<li>勃起依赖副交感与一氧化氮介导的血管舒张；射精更多依赖交感和管道平滑肌收缩。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-penis-cross-section.webp" alt="Cross-Sectional Anatomy of the Penis" />
+    <figcaption>Cross-Sectional Anatomy of the Penis · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Function</span>
+    <span class="label muted">19 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Cross-Sectional Anatomy of the Penis</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Common Disease</span>
+    <span class="label muted">20</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">常见泌尿疾病：感染、结石、梗阻与肾功能损害</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>尿路感染常表现为尿频、尿急、尿痛；发热和腰痛提示肾盂肾炎风险。</li>
+<li>结石常见肾绞痛和血尿，梗阻时可引起积水。</li>
+<li>AKI 和 CKD 的核心是滤过功能下降与内环境紊乱。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urinary-stones.jpg" alt="Stones in the kidney, ureter, or bladder" />
+    <figcaption>Stones in the kidney, ureter, or bladder · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Common Disease</span>
+    <span class="label muted">20 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17551" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Stones in the kidney, ureter, or bladder</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Male Disease</span>
+    <span class="label muted">21</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">男性生殖/前列腺常见病：症状并不等于肿瘤</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>BPH 可导致夜尿、尿线变弱和残余尿增多。</li>
+<li>前列腺炎可伴疼痛、发热和尿路刺激症状。</li>
+<li>精索静脉曲张、睾丸扭转和前列腺疾病需结合年龄、体检、超声、尿检和 PSA 判断。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-normal-prostate-bph.jpg" alt="Normal prostate and benign prostatic hyperplasia" />
+    <figcaption>Normal prostate and benign prostatic hyperplasia · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Male Disease</span>
+    <span class="label muted">21 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Normal prostate and benign prostatic hyperplasia</div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Oncology Map</span>
+    <span class="label muted">22</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肿瘤框架：来源、边界与转移路径</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾细胞癌多来自肾小管上皮；尿路上皮癌来自移行上皮。</li>
+<li>睾丸肿瘤常为生殖细胞肿瘤；阴茎癌多为鳞状细胞癌。</li>
+<li>分期要看是否突破包膜、侵犯肌层、进入脂肪或血管，以及淋巴结和远处转移。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-male-reproductive-urinary-anatomy.jpg" alt="Male reproductive and urinary anatomy" />
+    <figcaption>Male reproductive and urinary anatomy · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Oncology Map</span>
+    <span class="label muted">22 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Male reproductive and urinary anatomy</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Adrenal Tumor</span>
+    <span class="label muted">23</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾上腺肿瘤：先判断是否有功能</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>皮质腺瘤可无功能，也可分泌醛固酮、皮质醇或性激素。</li>
+<li>皮质癌罕见但恶性程度高，体积大、局部侵犯或明显激素综合征提示风险。</li>
+<li>嗜铬细胞瘤来自髓质，可导致阵发性高血压、心悸和出汗。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-adrenal-gland.webp" alt="Adrenal Glands" />
+    <figcaption>Adrenal Glands · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Adrenal Tumor</span>
+    <span class="label muted">23 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/17-6-the-adrenal-glands" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Adrenal Glands</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Renal Tumor</span>
+    <span class="label muted">24</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾肿瘤：肾小管上皮来源与血管侵犯</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾细胞癌常见类型包括透明细胞癌、乳头状癌和嫌色细胞癌。</li>
+<li>吸烟、肥胖、高血压和部分遗传综合征是重要危险因素。</li>
+<li>分期重点包括肾周脂肪、肾静脉、下腔静脉和远处转移。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-kidneys.webp" alt="Kidneys" />
+    <figcaption>Kidneys · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Renal Tumor</span>
+    <span class="label muted">24 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Kidneys</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">UTUC</span>
+    <span class="label muted">25</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">肾盂/输尿管肿瘤：上尿路尿路上皮癌</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肾盂和输尿管肿瘤多为尿路上皮癌，与膀胱癌共享上皮来源。</li>
+<li>常见表现包括无痛肉眼血尿、腰背痛和梗阻积水。</li>
+<li>高危病变治疗常涉及肾输尿管全长切除，并处理膀胱袖。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urine-flow.jpg" alt="Urinary tract with normal urine flow" />
+    <figcaption>Urinary tract with normal urine flow · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">UTUC</span>
+    <span class="label muted">25 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17770" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Urinary tract with normal urine flow</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Bladder Tumor</span>
+    <span class="label muted">26</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">膀胱肿瘤：是否侵犯肌层是核心分界线</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>非肌层浸润性膀胱癌包括 Ta、Tis 和 T1。</li>
+<li>肌层浸润性膀胱癌从 T2 开始，治疗策略明显不同。</li>
+<li>吸烟是最重要的可控危险因素之一。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-bladder-stage-2.jpg" alt="Stage II bladder cancer" />
+    <figcaption>Stage II bladder cancer · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Bladder Tumor</span>
+    <span class="label muted">26 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/bladder/stages" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Stage II bladder cancer</div>
+  </section>
+<section class="slide light med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Prostate Tumor</span>
+    <span class="label muted">27</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">前列腺肿瘤：PSA、分级和骨转移路径</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>风险评估常结合 PSA、Gleason 评分或 Grade Group，以及 TNM 分期。</li>
+<li>前列腺癌多起于外周区，早期未必压迫尿道。</li>
+<li>PSA 升高不等于癌症，还要结合年龄、前列腺体积和炎症等因素。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-normal-prostate-bph.jpg" alt="Normal prostate and benign prostatic hyperplasia" />
+    <figcaption>Normal prostate and benign prostatic hyperplasia · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Prostate Tumor</span>
+    <span class="label muted">27 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Normal prostate and benign prostatic hyperplasia</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Testicular Tumor</span>
+    <span class="label muted">28</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">睾丸肿瘤：年轻男性的生殖细胞肿瘤</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>主要分为精原细胞瘤和非精原细胞瘤。</li>
+<li>风险因素包括隐睾、既往对侧睾丸肿瘤和家族史。</li>
+<li>阴囊超声和 AFP、β-hCG、LDH 是重要检查；通常避免经阴囊活检。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-scrotum-testes.webp" alt="The Scrotum and Testes" />
+    <figcaption>The Scrotum and Testes · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Testicular Tumor</span>
+    <span class="label muted">28 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · The Scrotum and Testes</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Penile Tumor</span>
+    <span class="label muted">29</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">阴茎肿瘤：局部结构决定检查重点</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>阴茎癌多为鳞状细胞癌。</li>
+<li>与 HPV 感染、包茎、慢性炎症和吸烟相关。</li>
+<li>常见部位包括龟头、包皮内板和冠状沟；需评估海绵体、尿道和淋巴结。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-penis-cross-section.webp" alt="Cross-Sectional Anatomy of the Penis" />
+    <figcaption>Cross-Sectional Anatomy of the Penis · OpenStax Anatomy and Physiology</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Penile Tumor</span>
+    <span class="label muted">29 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology</a> · Cross-Sectional Anatomy of the Penis</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Clinical Map</span>
+    <span class="label muted">30</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">鉴别与检查速览：从症状反推部位</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>无痛血尿：考虑尿路上皮肿瘤、肾癌、结石等。</li>
+<li>肾绞痛：常提示输尿管结石或梗阻。</li>
+<li>阴囊急痛：优先排除睾丸扭转；内分泌异常要想到功能性肾上腺肿瘤。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-digital-rectal-exam.jpg" alt="Digital rectal exam" />
+    <figcaption>Digital rectal exam · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Clinical Map</span>
+    <span class="label muted">30 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Digital rectal exam</div>
+  </section>
+<section class="slide dark med-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Review</span>
+    <span class="label muted">31</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">复习地图：反复默写两条路径</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>尿液路径：肾单位 → 集合管 → 肾乳头 → 肾盏 → 肾盂 → 输尿管 → 膀胱 → 尿道。</li>
+<li>精子路径：曲细精管 → 附睾 → 输精管 → 射精管 → 尿道。</li>
+<li>路径清楚后，症状、检查和分期就不再是孤立知识点。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/niddk-urine-flow.jpg" alt="Urinary tract with normal urine flow" />
+    <figcaption>Urinary tract with normal urine flow · NIDDK / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Review</span>
+    <span class="label muted">31 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.niddk.nih.gov/news/media-library/17770" target="_blank" rel="noreferrer">NIDDK / NIH</a> · Urinary tract with normal urine flow</div>
+  </section>
+<section class="slide light med-slide med-source-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Sources</span>
+    <span class="label muted">32</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">图像来源 A：解剖与生理</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>发布版页面图片来自 OpenStax、NIDDK / NIH Media Library 和 NCI / NIH。</li>
+<li>根据你给的 PPTX 内容，肾、肾单位、球旁器、睾丸、阴茎等结构优先改用 OpenStax 解剖图。</li>
+<li>所有实际使用图片均在 assets/images 中保留，并在 sources.json 记录原始链接。</li>
+  </ul>
+        <div class="source-card-grid" data-anim="fade-up" data-delay="3">
+          <a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH<span>Male reproductive and urinary anatomy</span></a><a href="https://www.niddk.nih.gov/news/media-library/17770" target="_blank" rel="noreferrer">NIDDK / NIH<span>Urinary tract with normal urine flow</span></a><a href="https://www.niddk.nih.gov/news/media-library/17823" target="_blank" rel="noreferrer">NIDDK / NIH<span>Urinary tract with labels</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Kidneys</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Left Kidney</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Blood Flow in the Kidney</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Blood Flow in the Nephron</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Conversion of Angiotensin I to Angiotensin II</span></a>
+        </div>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/openstax-kidney-internal.webp" alt="Left Kidney" />
+    <figcaption>Left Kidney · OpenStax Anatomy and Physiology 2e</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Sources</span>
+    <span class="label muted">32 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e</a> · Left Kidney</div>
+  </section>
+<section class="slide dark med-slide med-source-slide">
+    <div class="slide-chrome">
+    <span class="label muted">Sources</span>
+    <span class="label muted">33</span>
+  </div>
+    <div class="slide-body med-grid">
+      <div class="med-copy">
+        <h2 class="h2" data-anim="fade-up" data-delay="1">图像来源 B：肿瘤相关页面的使用方式</h2>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>肿瘤页优先使用 NCI 分期示意图和 NIDDK / NCI 器官解剖图，而不是未授权临床照片或 AI 生成图。</li>
+<li>课程目的在于把分期、症状和解剖侵犯范围对应起来。</li>
+<li>如后续需要病理照片，建议另行筛选开放许可的病理图库并逐图确认授权。</li>
+  </ul>
+        <div class="source-card-grid" data-anim="fade-up" data-delay="3">
+          <a href="https://www.niddk.nih.gov/news/media-library/17551" target="_blank" rel="noreferrer">NIDDK / NIH<span>Stones in the kidney, ureter, or bladder</span></a><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology 2e<span>Bladder</span></a><a href="https://www.niddk.nih.gov/news/media-library/18317" target="_blank" rel="noreferrer">NIDDK / NIH<span>The male urinary tract</span></a><a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology<span>Male Reproductive System</span></a><a href="https://www.niddk.nih.gov/news/media-library/18018" target="_blank" rel="noreferrer">NIDDK / NIH<span>Side view of the prostate</span></a><a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology<span>Anatomy of the Testis</span></a><a href="https://openstax.org/books/anatomy-and-physiology/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system" target="_blank" rel="noreferrer">OpenStax Anatomy and Physiology<span>Cross-Sectional Anatomy of the Penis</span></a><a href="https://www.niddk.nih.gov/news/media-library/18286" target="_blank" rel="noreferrer">NIDDK / NIH<span>The filtering process</span></a>
+        </div>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="2">
+    <img src="assets/images/nci-bladder-stage-0.jpg" alt="Stage 0 bladder cancer" />
+    <figcaption>Stage 0 bladder cancer · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Sources</span>
+    <span class="label muted">33 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/bladder/stages" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Stage 0 bladder cancer</div>
+  </section>
+<section class="slide dark slide--end med-end">
+    <div class="end-grid">
+      <div class="end-copy">
+        <div class="label muted" data-anim="fade-in" data-delay="0">Closing</div>
+        <h1 class="h1" data-anim="fade-up" data-delay="1">从位置、层次、功能到疾病<br /><em>谢谢大家</em></h1>
+        <ul class="med-points" data-anim="fade-up" data-delay="2">
+    <li>先定位：后腹膜、盆腔、会阴。</li>
+<li>再看层次：上皮、肌层、包膜、脂肪、血管和淋巴。</li>
+<li>最后连接功能、症状、检查与肿瘤分期。</li>
+  </ul>
+      </div>
+      <figure class="med-image" data-anim="fade-up" data-delay="3">
+    <img src="assets/images/nci-male-reproductive-urinary-anatomy.jpg" alt="Male reproductive and urinary anatomy" />
+    <figcaption>Male reproductive and urinary anatomy · National Cancer Institute / NIH</figcaption>
+  </figure>
+    </div>
+    <div class="slide-foot">
+    <span class="label muted">Closing</span>
+    <span class="label muted">34 / 34</span>
+  </div>
+  <div class="source-line">图源：<a href="https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq" target="_blank" rel="noreferrer">National Cancer Institute / NIH</a> · Male reproductive and urinary anatomy</div>
+  </section>
+    </div>
+    <script>
+      /* ══════════════════════════════════════════════════════════════════════
+         SIGNAL PRESENTATION ENGINE
+         Self-contained navigation: keyboard, touch, mouse-wheel, nav-dots.
+         No external dependencies.
+         ══════════════════════════════════════════════════════════════════════ */
+      (function () {
+        "use strict";
+
+        /* ── State ─────────────────────────────────────────────────────────── */
+        const deck = document.getElementById("deck");
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const dotsEl = document.getElementById("nav-dots");
+        const counter = document.getElementById("slide-counter");
+        const total = slides.length;
+        let current = 0;
+        let animating = false;
+
+        /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
+        function init() {
+          // The deck is one wide strip — width equals N full viewports
+          deck.style.width = total + "00vw";
+
+          // Build one dot per slide
+          slides.forEach(function (_, i) {
+            const btn = document.createElement("button");
+            btn.className = "nav-dot";
+            btn.setAttribute("aria-label", "Go to slide " + (i + 1));
+            btn.addEventListener("click", function () {
+              goTo(i);
+            });
+            dotsEl.appendChild(btn);
+          });
+
+          // Activate the first slide immediately
+          goTo(0, true); // true = skip transition on load
+        }
+
+        /* ── goTo: the single source of truth for navigation ───────────────── */
+        function goTo(index, instant) {
+          // Clamp to valid range
+          index = Math.max(0, Math.min(total - 1, index));
+          if (index === current && !instant) return;
+
+          // Mark animating to block rapid key/swipe spam
+          animating = true;
+
+          // Deactivate current slide: reset animations by toggling is-active
+          const prev = slides[current];
+          prev.classList.remove("is-active");
+          // Force a reflow so removing then re-adding is-active (on same slide)
+          // actually re-triggers the keyframe animations
+          void prev.offsetWidth; // eslint-disable-line no-void
+
+          // Translate the deck
+          if (instant) {
+            // Remove transition temporarily for the initial load snap
+            deck.style.transition = "none";
+            deck.style.transform = "translateX(-" + index + "00vw)";
+            void deck.offsetWidth; // force reflow
+            deck.style.transition = "";
+          } else {
+            deck.style.transform = "translateX(-" + index + "00vw)";
+          }
+
+          // Activate new slide
+          current = index;
+          const next = slides[current];
+          next.classList.add("is-active");
+
+          // Update nav dots
+          Array.from(dotsEl.children).forEach(function (dot, i) {
+            dot.classList.toggle("is-active", i === current);
+          });
+
+          // Update counter: "3 / 12"
+          counter.textContent = current + 1 + " / " + total;
+
+          // Unlock after transition completes
+          const delay = instant
+            ? 0
+            : parseFloat(getComputedStyle(deck).transitionDuration) * 1000;
+          setTimeout(function () {
+            animating = false;
+          }, delay);
+        }
+
+        /* ── Keyboard navigation ──────────────────────────────────────────── */
+        document.addEventListener("keydown", function (e) {
+          if (animating) return;
+          if (
+            e.key === "ArrowRight" ||
+            e.key === "ArrowDown" ||
+            e.key === " "
+          ) {
+            e.preventDefault();
+            goTo(current + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            goTo(current - 1);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            goTo(0);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            goTo(total - 1);
+          }
+        });
+
+        /* ── Mouse-wheel navigation ───────────────────────────────────────── */
+        let wheelCooldown = false;
+        document.addEventListener(
+          "wheel",
+          function (e) {
+            e.preventDefault();
+            if (animating || wheelCooldown) return;
+            wheelCooldown = true;
+            setTimeout(function () {
+              wheelCooldown = false;
+            }, 900);
+            if (e.deltaY > 0 || e.deltaX > 0) {
+              goTo(current + 1);
+            } else {
+              goTo(current - 1);
+            }
+          },
+          { passive: false },
+        );
+
+        /* ── Touch swipe navigation ───────────────────────────────────────── */
+        let touchStartX = null;
+        let touchStartY = null;
+
+        document.addEventListener(
+          "touchstart",
+          function (e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+
+        document.addEventListener(
+          "touchend",
+          function (e) {
+            if (touchStartX === null) return;
+            const dx = touchStartX - e.changedTouches[0].clientX;
+            const dy = touchStartY - e.changedTouches[0].clientY;
+            // Only respond if horizontal swipe is dominant
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+              if (animating) return;
+              if (dx > 0) {
+                goTo(current + 1); // swipe left: next
+              } else {
+                goTo(current - 1); // swipe right: prev
+              }
+            }
+            touchStartX = null;
+            touchStartY = null;
+          },
+          { passive: true },
+        );
+
+        /* ── Boot ─────────────────────────────────────────────────────────── */
+        init();
+      })();
+    </script>
+  </body>
+</html>
